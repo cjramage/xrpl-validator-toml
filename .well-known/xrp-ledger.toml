@@ -1,0 +1,10 @@
+[[VALIDATORS]]
+public_key = "nHBystsPCCKGvNYvwiMiKaFjqJsp2WPYaSiZS9rE5sxbGzxe3Cbo"
+network = "main"
+owner_country = "AU"
+attestation = "6255E0D605BBE72AE3FEBD609AEA73C2F8511B258933960F404DB508730AF3FD1B10792310EB73BD31E5AD2A241A717EAD14F6AC478B938C91BE4A64C7A8640D"
+
+[[PRINCIPALS]]
+name = "Chris Ramage"
+email = "chrissa.rampage@email.com"
+x = "@enthusiast_xrp"
