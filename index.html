@@ -98,7 +98,7 @@
         <li>Livenet Explorer: <a href="https://livenet.xrpl.org/validators/nHBystsPCCKGvNYvwiMiKaFjqJsp2WPYaSiZS9rE5sxbGzxe3Cbo" target="_blank">View Network Consensus</a></li>
     </ul>
 
-    <!-- JavaScript to Fetch Live Data -->
+        <!-- JavaScript to Fetch Live Data -->
     <script>
         async function fetchValidatorData() {
             const pubKey = 'nHBystsPCCKGvNYvwiMiKaFjqJsp2WPYaSiZS9rE5sxbGzxe3Cbo';
@@ -109,12 +109,22 @@
                 if (!response.ok) throw new Error('Network response was not ok');
                 const data = await response.json();
 
-                // Format the agreement scores to percentages
-                const agree24h = (data.agreement_24h * 100).toFixed(2) + '%';
-                const agree30d = (data.agreement_30d * 100).toFixed(2) + '%';
+                // Log the full API payload to the console for easy inspection
+                console.log("XRPScan API Response:", data);
+
+                // XRPScan returns agreement stats as objects containing a 'score' string
+                const score24h = data.agreement24h && data.agreement24h.score ? parseFloat(data.agreement24h.score) : 0;
+                const score30d = data.agreement30d && data.agreement30d.score ? parseFloat(data.agreement30d.score) : 0;
+
+                // Format the extracted decimals to percentages
+                const agree24h = (score24h * 100).toFixed(2) + '%';
+                const agree30d = (score30d * 100).toFixed(2) + '%';
+
+                // Map the node version (XRPScan often uses 'server_version')
+                const nodeVersion = data.server_version || data.version || 'Unknown';
 
                 // Update the DOM elements with the live data
-                document.getElementById('node-version').innerText = data.version || 'Unknown';
+                document.getElementById('node-version').innerText = nodeVersion;
                 document.getElementById('agree-24h').innerText = agree24h;
                 document.getElementById('agree-30d').innerText = agree30d;
 
@@ -129,6 +139,7 @@
         // Run the fetch function when the page loads
         document.addEventListener('DOMContentLoaded', fetchValidatorData);
     </script>
+    
 
 </body>
 </html>
